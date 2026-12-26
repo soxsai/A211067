@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student e-Portfolio for SOXSAI A/L SANG (A211067) — TM2213 Mobile Programming. Featuring Labs 1–5 and VerdentEye Projects 1 &amp; 2 aligned with SDG 15: Life on Land." />
+  <title>SOXSAI A/L SANG | A211067 — Mobile Programming e-Portfolio</title>
+  <style>
+    /* Highland Pine & Mist Palette (aligned with VerdentEye SDG 15 theme) */
+    :root {
+      --primary: #26675b;
+      --primary-deep: #18453d;
+      --primary-ink: #00201a;
+      --primary-soft: #b2efe2;
+      --primary-tint: #e6f4f0;
+      --secondary: #4f635d;
+      --secondary-soft: #d2e8e0;
+      --tertiary: #4b607b;
+      --tertiary-soft: #d3e4ff;
+      --bg: #f4faf8;
+      --surface: #ffffff;
+      --surface-alt: #ebf3f0;
+      --border: #cfe0da;
+      --border-strong: #b4cdc4;
+      --text: #16231f;
+      --text-muted: #3f4946;
+      --text-soft: #5c6a65;
+      --dark-bg: #0f2621;
+      --dark-surface: #16362f;
+      --shadow-sm: 0 2px 8px rgba(15, 38, 33, 0.05);
+      --shadow-md: 0 12px 30px rgba(15, 38, 33, 0.08);
+      --shadow-lg: 0 20px 44px rgba(15, 38, 33, 0.12);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --nav-height: 70px;
+      --max-width: 1120px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 18px);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 8% 4%, rgba(178, 239, 226, 0.42), transparent 36%),
+        radial-gradient(circle at 92% 18%, rgba(211, 228, 255, 0.35), transparent 32%),
+        radial-gradient(circle at 84% 78%, rgba(210, 232, 224, 0.45), transparent 40%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: rgba(38, 103, 91, 0.09);
+      color: var(--primary-deep);
+      padding: 0.12em 0.38em;
+      border-radius: 5px;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--primary-deep);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 200;
+      padding: 0.75rem 1.1rem;
+      background: var(--primary-deep);
+      color: #ffffff;
+      font-weight: 600;
+      border-radius: 0 0 10px 0;
+    }
+
+    .skip-link:focus {
+      left: 0;
+    }
+
+    .container {
+      width: min(100% - 2.25rem, var(--max-width));
+      margin-inline: auto;
+    }
+
+    /* Sticky Top Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      background: rgba(244, 250, 248, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(207, 224, 218, 0.85);
+      transition: box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .site-header.scrolled {
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 6px 22px rgba(15, 38, 33, 0.06);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--primary-ink);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, var(--primary), var(--primary-deep));
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(38, 103, 91, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary-ink);
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--secondary-soft);
+      color: var(--primary-ink);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      line-height: 1.2;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(38, 103, 91, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-deep);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(24, 69, 61, 0.28);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--primary-ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-tint);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    .btn-dark {
+      background: var(--dark-bg);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(15, 38, 33, 0.16);
+    }
+
+    .btn-dark:hover {
+      background: var(--primary-deep);
+      color: #ffffff;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: clamp(2.5rem, 6vw, 5rem) 0 2.75rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(290px, 0.9fr);
+      gap: clamp(1.75rem, 4vw, 3.25rem);
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 4.8vw, 3.55rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--primary-ink);
+    }
+
+    .hero-subtitle {
+      margin: 0.7rem 0 0;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .hero-intro {
+      margin: 1.15rem 0 1.65rem;
+      max-width: 60ch;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.85rem;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 0.2rem;
+    }
+
+    .meta-value {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-ink);
+      line-height: 1.3;
+    }
+
+    /* Hero Profile & SDG Visual Card */
+    .sdg-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      background: linear-gradient(155deg, #1a4b42 0%, #26675b 55%, #12332c 100%);
+      color: #f4faf8;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(178, 239, 226, 0.22);
+    }
+
+    .sdg-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 15%, rgba(178, 239, 226, 0.22), transparent 50%);
+      pointer-events: none;
+    }
+
+    .sdg-art {
+      position: relative;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 1.25rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .sdg-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .sdg-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary-ink);
+      background: var(--primary-soft);
+      padding: 0.28rem 0.65rem;
+      border-radius: 8px;
+    }
+
+    .sdg-app-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: rgba(244, 250, 248, 0.86);
+      font-family: var(--font-mono);
+    }
+
+    .sdg-card h2 {
+      position: relative;
+      margin: 0 0 0.45rem;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .sdg-card p {
+      position: relative;
+      margin: 0;
+      font-size: 0.94rem;
+      color: rgba(244, 250, 248, 0.9);
+      line-height: 1.55;
+    }
+
+    /* Quick Highlights Strip */
+    .highlights {
+      margin: 0.5rem 0 0;
+    }
+
+    .highlights-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .stat + .stat {
+      border-left: 1px solid var(--surface-alt);
+      padding-left: 1.1rem;
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    /* Generic Sections */
+    .section {
+      padding: clamp(3rem, 6vw, 4.75rem) 0 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      line-height: 1.18;
+      color: var(--primary-ink);
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      margin: 0.45rem 0 0;
+      max-width: 58ch;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Cards & Media */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--dark-bg);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.25rem;
+      background: linear-gradient(145deg, #e7f3ef 0%, #f5fbf9 100%);
+      color: var(--primary-ink);
+      border: 1.5px dashed var(--border-strong);
+    }
+
+    .video-placeholder .play-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border-strong);
+      margin-bottom: 0.7rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .video-placeholder strong {
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .video-placeholder span {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      max-width: 30ch;
+    }
+
+    /* Labs Grid */
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .lab-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lab-body {
+      padding: 1.25rem 1.35rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.8rem;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.24rem 0.68rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: var(--secondary-soft);
+      color: var(--primary-ink);
+    }
+
+    .pill-blue {
+      background: var(--tertiary-soft);
+      color: #20314a;
+    }
+
+    .pill-outline {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .lab-card h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      line-height: 1.25;
+      color: var(--primary-ink);
+    }
+
+    .lab-desc {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .reflection-box {
+      margin-top: auto;
+      background: var(--primary-tint);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 0.8rem 0.95rem;
+    }
+
+    .reflection-box strong {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .reflection-box p {
+      margin: 0;
+      font-size: 0.89rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    /* Feature Layout for Lab 5 so 5 labs sit cleanly with zero orphan gap */
+    .lab-card.featured-lab {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    }
+
+    .lab-card.featured-lab .video-frame {
+      height: 100%;
+      border-bottom: 0;
+      border-right: 1px solid var(--border);
+    }
+
+    /* Projects Showcase */
+    .projects-stack {
+      display: grid;
+      gap: 1.65rem;
+    }
+
+    .project-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      align-items: stretch;
+    }
+
+    .project-media {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-alt);
+      border-right: 1px solid var(--border);
+    }
+
+    .project-media .video-frame {
+      flex: 1;
+      min-height: 240px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .screen-flow {
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--surface-alt);
+    }
+
+    .screen-flow-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+      margin-right: 0.2rem;
+    }
+
+    .screen-chip {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .project-body {
+      padding: 1.65rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .project-body h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      line-height: 1.18;
+      color: var(--primary-ink);
+    }
+
+    .project-sub {
+      margin: 0.2rem 0 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .project-text {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .project-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .pillar-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.1rem 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pillar-list li {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--primary-ink);
+      border: 1px solid var(--border);
+    }
+
+    .project-actions {
+      margin-top: auto;
+      padding-top: 0.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .link-hint {
+      font-size: 0.79rem;
+      color: var(--text-soft);
+    }
+
+    /* Reflection & Learning Journey */
+    .reflection-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: clamp(1.5rem, 3.5vw, 2.35rem);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .journey-steps {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin: 0 0 1.6rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .journey-steps li {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.6rem;
+      text-align: center;
+    }
+
+    .journey-steps li.milestone {
+      background: var(--primary-tint);
+      border-color: var(--primary);
+    }
+
+    .journey-step-num {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .journey-step-name {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary-ink);
+      margin-top: 0.15rem;
+      line-height: 1.25;
+    }
+
+    .reflection-lead {
+      margin: 0;
+      font-size: 1.03rem;
+      line-height: 1.78;
+      color: var(--text);
+      max-width: 78ch;
+    }
+
+    /* Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .skill-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.45rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skill-group-head {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .skill-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-tint);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .skill-group h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-ink);
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .tag {
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .tag:hover {
+      background: var(--secondary-soft);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    /* Resources Section */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    .resource-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.65rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .resource-card h3 {
+      margin: 0 0 0.85rem;
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      color: var(--primary-ink);
+    }
+
+    .resource-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .resource-list li {
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--surface-alt);
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .resource-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .resource-list strong {
+      color: var(--primary-ink);
+    }
+
+    .ai-card {
+      background: linear-gradient(155deg, var(--primary-tint) 0%, var(--surface) 100%);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--tertiary);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .ai-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.68;
+    }
+
+    .ai-note-meta {
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--text-soft);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: clamp(3.5rem, 7vw, 5.25rem);
+      background: var(--dark-bg);
+      color: rgba(244, 250, 248, 0.88);
+      padding: 2.35rem 0;
+      border-top: 1px solid rgba(178, 239, 226, 0.16);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .footer-name {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: #ffffff;
+      margin: 0 0 0.25rem;
+    }
+
+    .footer-meta {
+      margin: 0;
+      font-size: 0.88rem;
+      color: rgba(210, 232, 224, 0.82);
+    }
+
+    .footer-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.88rem;
+    }
+
+    .back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(178, 239, 226, 0.3);
+      color: var(--primary-soft);
+      font-weight: 600;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .back-top:hover {
+      background: rgba(178, 239, 226, 0.14);
+      color: #ffffff;
+    }
+
+    /* Toast feedback for placeholder repo buttons */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translate(-50%, 130%);
+      z-index: 300;
+      max-width: min(92vw, 440px);
+      padding: 0.8rem 1.15rem;
+      border-radius: 12px;
+      background: var(--dark-bg);
+      color: #f4faf8;
+      border: 1px solid rgba(178, 239, 226, 0.28);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    /* Subtle reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .btn,
+      .card,
+      .tag {
+        transition: none;
+      }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .project-card,
+      .lab-card.featured-lab,
+      .resources-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-media,
+      .lab-card.featured-lab .video-frame {
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .journey-steps {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .highlights-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stat:nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+        padding: 0.85rem 1.125rem 1.1rem;
+        background: rgba(255, 255, 255, 0.98);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 12px 26px rgba(15, 38, 33, 0.08);
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 0.65rem 0.9rem;
+        border-radius: 10px;
+      }
+
+      .meta-grid,
+      .labs-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .journey-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .highlights-bar {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+      }
+
+      .stat + .stat {
+        border-left: 0;
+        border-top: 1px solid var(--surface-alt);
+        padding-left: 0;
+        padding-top: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#home">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="VerdentEye e-Portfolio Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+        </span>
+        <span>
+          SOXSAI · A211067
+          <span class="brand-sub">VerdentEye · SDG 15</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="primaryNav">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#labs">Labs</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#reflection">Reflection</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#resources">Resources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME / STUDENT PROFILE -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v10M8.5 11.5 12 8l3.5 3.5"></path>
+              </svg>
+              SDG 15 · Life on Land
+            </span>
+            <h1 class="hero-title" id="hero-heading">SOXSAI A/L SANG</h1>
+            <p class="hero-subtitle">TM2213 Mobile Programming · Student e-Portfolio</p>
+            <p class="hero-intro">
+              I am a Computer Science (NT) student building practical Android applications with Kotlin and Jetpack Compose. Through this course, my goal is to turn core mobile engineering concepts—clean UI, structured navigation, local and cloud persistence, live APIs, and hardware sensors—into working tools that support real-world conservation.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#projects">
+                Explore Projects
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+              <a class="btn btn-secondary" href="#labs">Browse Labs 1–5</a>
+            </div>
+
+            <div class="meta-grid" role="list" aria-label="Student profile details">
+              <div class="meta-item" role="listitem">
+                <span class="meta-label">Matric No.</span>
+                <span class="meta-value">A211067</span>
+              </div>
+              <div class="meta-item" role="listitem">
+                <span class="meta-label">Programme</span>
+                <span class="meta-value">COMPUTER SCIENCE - NT</span>
+              </div>
+              <div class="meta-item" role="listitem">
+                <span class="meta-label">Instructor</span>
+                <span class="meta-value">MOHAMAD NORIZAL BIN ABDULLAH</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="sdg-card" aria-label="Chosen Sustainable Development Goal">
+            <div class="sdg-art">
+              <div class="sdg-badge-row">
+                <span class="sdg-num">SDG 15</span>
+                <span class="sdg-app-tag">VerdentEye</span>
+              </div>
+              <svg viewBox="0 0 360 175" width="100%" height="175" role="img" aria-label="Vector illustration of layered tropical forest hills, stylized leaves, and gentle contour lines representing SDG 15 Life on Land">
+                <defs>
+                  <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#b2efe2" stop-opacity="0.95"></stop>
+                    <stop offset="100%" stop-color="#4d9d8d" stop-opacity="0.9"></stop>
+                  </linearGradient>
+                  <linearGradient id="hillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#d2e8e0" stop-opacity="0.32"></stop>
+                    <stop offset="100%" stop-color="#0f2621" stop-opacity="0.08"></stop>
+                  </linearGradient>
+                </defs>
+                <!-- Subtle contour rings -->
+                <circle cx="290" cy="46" r="24" fill="#b2efe2" fill-opacity="0.22"></circle>
+                <circle cx="290" cy="46" r="40" fill="none" stroke="#b2efe2" stroke-opacity="0.2" stroke-dasharray="4 5"></circle>
+                <circle cx="290" cy="46" r="58" fill="none" stroke="#b2efe2" stroke-opacity="0.12"></circle>
+                <!-- Layered forest hills -->
+                <path d="M0 132 C55 96, 118 118, 178 96 C238 74, 296 112, 360 92 L360 175 L0 175 Z" fill="url(#hillGrad)"></path>
+                <path d="M0 148 C70 118, 145 152, 224 124 C282 104, 326 122, 360 114 L360 175 L0 175 Z" fill="#0d2923" fill-opacity="0.45"></path>
+                <!-- Stylized botanical frond / leaf cluster -->
+                <g transform="translate(88, 22)">
+                  <path d="M36 116 C34 78, 52 44, 92 20" fill="none" stroke="#d2e8e0" stroke-width="2.5" stroke-linecap="round"></path>
+                  <path d="M52 74 C28 66, 18 46, 20 26 C42 28, 56 44, 52 74 Z" fill="url(#leafGrad)"></path>
+                  <path d="M62 56 C56 34, 66 12, 88 2 C98 22, 88 46, 62 56 Z" fill="#d2e8e0" fill-opacity="0.88"></path>
+                  <path d="M46 92 C68 88, 86 72, 96 52 C74 52, 54 68, 46 92 Z" fill="#b2efe2" fill-opacity="0.78"></path>
+                  <path d="M26 108 C8 98, 2 80, 4 64 C22 68, 34 86, 26 108 Z" fill="#88cbbe" fill-opacity="0.75"></path>
+                </g>
+                <!-- Minimal coordinate reticle -->
+                <g transform="translate(248, 88)" opacity="0.86">
+                  <rect x="0" y="0" width="82" height="24" rx="12" fill="rgba(15,38,33,0.58)" stroke="rgba(178,239,226,0.45)"></rect>
+                  <circle cx="13" cy="12" r="3.5" fill="#b2efe2"></circle>
+                  <text x="23" y="16" font-size="9.5" font-family="ui-monospace, monospace" fill="#f4faf8" font-weight="600">GPS + CAM</text>
+                </g>
+                <text x="252" y="128" font-size="9.5" font-family="ui-monospace, monospace" fill="rgba(210,232,224,0.78)">iNaturalist API</text>
+              </svg>
+            </div>
+            <h2>Life on Land</h2>
+            <p>
+              I chose SDG 15 because documenting local flora and wildlife with accessible mobile tools helps observers record sightings reliably, notice threatened habitats earlier, and share biodiversity knowledge with the wider community.
+            </p>
+          </aside>
+        </div>
+
+        <div class="highlights" aria-label="Portfolio overview">
+          <div class="highlights-bar">
+            <div class="stat">
+              <span class="stat-value">5</span>
+              <span class="stat-label">Guided Lab Submissions</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">2</span>
+              <span class="stat-label">VerdentEye Projects (5 → 9 Screens)</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">4</span>
+              <span class="stat-label">Pillars: Room · Firestore · API · Sensors</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">&le; 2</span>
+              <span class="stat-label">Clicks to Reach Any Submission</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB SUBMISSIONS -->
+    <section class="section" id="labs" aria-labelledby="labs-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Coursework Progression</span>
+            <h2 class="section-title" id="labs-heading">Lab Submissions (1–5)</h2>
+            <p class="section-desc">
+              Weekly demonstrations tracking the progression from foundational Jetpack Compose layouts to local database persistence with Room.
+            </p>
+          </div>
+        </div>
+
+        <div class="labs-grid">
+          <!-- Lab 1 -->
+          <article class="card lab-card reveal">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/pCHCKaKYtN4"
+                title="Lab 1 UI Demonstration — SOXSAI A/L SANG"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="lab-body">
+              <div class="card-top">
+                <span class="pill">Lab 1 · UI</span>
+                <span class="pill pill-outline">Jetpack Compose</span>
+              </div>
+              <h3>User Interface Foundations</h3>
+              <p class="lab-desc">
+                Built structured Android screen layouts using composable functions, rows, columns, typography, spacing, and image components.
+              </p>
+              <div class="reflection-box">
+                <strong>Reflection</strong>
+                <p>
+                  This lab helped me understand declarative UI in Jetpack Compose compared to traditional XML layouts. Breaking screens into smaller reusable composables and adjusting modifiers made alignment and spacing much easier to control. It set a clean foundation for styling future app screens consistently.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Lab 2 -->
+          <article class="card lab-card reveal">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/vrqRzkx43f8"
+                title="Lab 2 Interaction Demonstration — SOXSAI A/L SANG"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="lab-body">
+              <div class="card-top">
+                <span class="pill">Lab 2 · Interaction</span>
+                <span class="pill pill-outline">State &amp; Events</span>
+              </div>
+              <h3>Interactive State &amp; User Input</h3>
+              <p class="lab-desc">
+                Implemented reactive state updates, input handling, and button actions that dynamically recompose the interface on user interaction.
+              </p>
+              <div class="reflection-box">
+                <strong>Reflection</strong>
+                <p>
+                  Learning how state triggers recomposition clarified how modern Android UIs stay in sync with user input. I also realized why guarding against empty or invalid form entries prevents unexpected behavior. Those habits carried directly into the sighting forms in VerdentEye.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Lab 3 -->
+          <article class="card lab-card reveal">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/rA0Si61miGs"
+                title="Lab 3 Material Design Demonstration — SOXSAI A/L SANG"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="lab-body">
+              <div class="card-top">
+                <span class="pill">Lab 3 · Material Design</span>
+                <span class="pill pill-outline">Material 3</span>
+              </div>
+              <h3>Material Design 3 &amp; Visual Hierarchy</h3>
+              <p class="lab-desc">
+                Applied Material 3 colour schemes, typography scales, cards, and elevation to create a cohesive and readable mobile interface.
+              </p>
+              <div class="reflection-box">
+                <strong>Reflection</strong>
+                <p>
+                  This lab taught me to rely on theme tokens rather than hard-coding colours and font sizes on every component. Choosing a balanced forest-green palette with strong contrast made the app feel unified and easier to scan. Good visual hierarchy improves usability even before adding advanced features.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Lab 4 -->
+          <article class="card lab-card reveal">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/guZfOys5F9E"
+                title="Lab 4 Navigation Demonstration — SOXSAI A/L SANG"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="lab-body">
+              <div class="card-top">
+                <span class="pill">Lab 4 · Navigation</span>
+                <span class="pill pill-outline">NavHost + ViewModel</span>
+              </div>
+              <h3>Multi-Screen Navigation &amp; Shared State</h3>
+              <p class="lab-desc">
+                Connected multiple screens using Navigation Compose, clean route definitions, back-stack handling, and a shared ViewModel.
+              </p>
+              <div class="reflection-box">
+                <strong>Reflection</strong>
+                <p>
+                  Moving from a single screen to a connected multi-screen flow taught me how important predictable back navigation is for users. Keeping shared data inside a ViewModel stopped state from resetting whenever switching routes. This architecture became the backbone for both Project 1 and Project 2.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Lab 5 (Featured full-width card to keep grid balanced) -->
+          <article class="card lab-card featured-lab reveal">
+            <div class="video-frame">
+              <div class="video-placeholder" role="region" aria-label="Placeholder for Lab 5 Room YouTube unlisted video">
+                <span class="play-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"></path>
+                  </svg>
+                </span>
+                <strong>Lab 5 (Room) Video Pending</strong>
+                <span>Upload your Lab 5 demo to YouTube (Unlisted) and uncomment the iframe in index.html.</span>
+              </div>
+              <!-- Replace REPLACE_WITH_LAB5_VIDEO_ID with your YouTube unlisted video ID and remove the .video-placeholder div above:
+              <iframe
+                src="https://www.youtube.com/embed/REPLACE_WITH_LAB5_VIDEO_ID"
+                title="Lab 5 Room Persistence Demonstration — SOXSAI A/L SANG"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+              -->
+            </div>
+            <div class="lab-body">
+              <div class="card-top">
+                <span class="pill">Lab 5 · Room</span>
+                <span class="pill pill-outline">Local SQLite Persistence</span>
+              </div>
+              <h3>Persistent Local Storage with Room Database</h3>
+              <p class="lab-desc">
+                Integrated Room entities, DAOs, database builders, and Kotlin Coroutines so user records remain safely saved on the device even after restarting or going offline.
+              </p>
+              <div class="reflection-box">
+                <strong>Reflection</strong>
+                <p>
+                  Setting up Room showed me how entities, DAOs, and suspend queries separate database logic cleanly from the UI layer. Running reads and writes asynchronously via coroutines kept the interface responsive while persisting data reliably. It was the key step toward building offline-capable field logging in Project 2.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">SDG 15 Application Series</span>
+            <h2 class="section-title" id="projects-heading">Projects — VerdentEye</h2>
+            <p class="section-desc">
+              How VerdentEye evolved from a five-screen Compose application into a nine-screen connected biodiversity tool with Room, Retrofit, CameraX, GPS, and Firebase Firestore.
+            </p>
+          </div>
+        </div>
+
+        <div class="projects-stack">
+          <!-- Project 1 -->
+          <article class="card project-card reveal">
+            <div class="project-media">
+              <div class="video-frame">
+                <iframe
+                  src="https://www.youtube.com/embed/ItS1xTPksq0"
+                  title="Project 1 VerdentEye VSR Video — SOXSAI A/L SANG"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <div class="screen-flow" aria-label="Project 1 screens">
+                <span class="screen-flow-label">5 Screens:</span>
+                <span class="screen-chip">Home</span>
+                <span class="screen-chip">Add Sighting</span>
+                <span class="screen-chip">Risk Calculator</span>
+                <span class="screen-chip">Detail</span>
+                <span class="screen-chip">Summary List</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="card-top">
+                <span class="pill">Project 1</span>
+                <span class="pill pill-outline">Lab 4 + Working Features</span>
+              </div>
+              <div>
+                <h3>VerdentEye</h3>
+                <p class="project-sub">Species Sighting Logger &amp; Risk Estimator</p>
+              </div>
+
+              <div>
+                <span class="project-label">Problem Statement</span>
+                <p class="project-text">
+                  Informal biodiversity sightings are often scattered across notes and difficult to organize or evaluate consistently. VerdentEye gives field observers a simple five-screen app to catalog species, record sighting details, and estimate ecosystem risk in one structured flow.
+                </p>
+              </div>
+
+              <div class="reflection-box">
+                <strong>Lessons Learned</strong>
+                <p>
+                  Building Project 1 taught me how to coordinate five screens through Navigation Compose while sharing form and selection state cleanly via a ViewModel. Structuring the sighting form, risk calculation flow, and summary list showed where user feedback and clear labels mattered most, which directly informed the UX polish and hardware upgrades in Project 2.
+                </p>
+              </div>
+
+              <div class="project-actions">
+                <!-- TODO: Replace href with your actual Project 1 GitHub repository URL -->
+                <a class="btn btn-dark placeholder-link" href="#project1-github-pending" data-repo-label="Project 1 (VerdentEye)">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"></path>
+                  </svg>
+                  View on GitHub
+                </a>
+                <span class="link-hint">Link placeholder — update in <code>index.html</code></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="card project-card reveal">
+            <div class="project-media">
+              <div class="video-frame">
+                <div class="video-placeholder" role="region" aria-label="Placeholder for Project 2 VerdentEye VSR YouTube unlisted video">
+                  <span class="play-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5v14l11-7z"></path>
+                    </svg>
+                  </span>
+                  <strong>Project 2 VSR Video Pending</strong>
+                  <span>Upload your max 3-min VSR to YouTube (Unlisted) and uncomment the iframe in index.html.</span>
+                </div>
+                <!-- Replace REPLACE_WITH_PROJECT2_VIDEO_ID with your YouTube unlisted video ID and remove the .video-placeholder div above:
+                <iframe
+                  src="https://www.youtube.com/embed/REPLACE_WITH_PROJECT2_VIDEO_ID"
+                  title="Project 2 VerdentEye VSR Video — SOXSAI A/L SANG"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen>
+                </iframe>
+                -->
+              </div>
+              <div class="screen-flow" aria-label="Project 2 screens">
+                <span class="screen-flow-label">9 Screens:</span>
+                <span class="screen-chip">Home</span>
+                <span class="screen-chip">Add Sighting</span>
+                <span class="screen-chip">Detail</span>
+                <span class="screen-chip">Summary List</span>
+                <span class="screen-chip">Explorer</span>
+                <span class="screen-chip">CameraX</span>
+                <span class="screen-chip">GPS</span>
+                <span class="screen-chip">Community</span>
+                <span class="screen-chip">Cloud Detail</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="card-top">
+                <span class="pill">Project 2</span>
+                <span class="pill pill-blue">Lab 5 + API + Sensors + Cloud</span>
+              </div>
+              <div>
+                <h3>VerdentEye</h3>
+                <p class="project-sub">Connected Conservation Field Logger</p>
+              </div>
+
+              <div>
+                <span class="project-label">Problem Statement</span>
+                <p class="project-text">
+                  Static local catalogs cannot verify live field observations or stay accessible across devices when observers work offline in remote forest areas. Project 2 upgrades VerdentEye into a nine-screen app combining live iNaturalist observations, CameraX photos, GPS coordinates, offline Room storage, and community sharing through Firebase Firestore.
+                </p>
+              </div>
+
+              <ul class="pillar-list" aria-label="Project 2 technical pillars">
+                <li>Room DB (<code>verdenteye.db</code>)</li>
+                <li>Retrofit · iNaturalist API</li>
+                <li>CameraX Capture</li>
+                <li>GPS · FusedLocationProvider</li>
+                <li>Firestore · Compressed Blob</li>
+              </ul>
+
+              <div class="reflection-box">
+                <strong>Lessons Learned</strong>
+                <p>
+                  Connecting all four technical pillars taught me to handle runtime permissions, loading states, and network errors cleanly instead of assuming ideal connectivity. Linking Explorer results so both the species name and location auto-fill into the sighting form improved usability significantly. I also learned how rotating and compressing CameraX photos before saving them as Firestore Blobs keeps cloud syncing practical and reliable.
+                </p>
+              </div>
+
+              <div class="project-actions">
+                <!-- TODO: Replace href with your actual Project 2 GitHub repository URL -->
+                <a class="btn btn-dark placeholder-link" href="#project2-github-pending" data-repo-label="Project 2 (VerdentEye)">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"></path>
+                  </svg>
+                  View on GitHub
+                </a>
+                <span class="link-hint">Link placeholder — update in <code>index.html</code></span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFLECTION & LEARNING JOURNEY -->
+    <section class="section" id="reflection" aria-labelledby="reflection-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Growth Over the Semester</span>
+            <h2 class="section-title" id="reflection-heading">Reflection &amp; Learning Journey</h2>
+          </div>
+        </div>
+
+        <div class="reflection-panel reveal">
+          <ol class="journey-steps" aria-label="Course progression timeline">
+            <li>
+              <span class="journey-step-num">Lab 1</span>
+              <span class="journey-step-name">Compose UI</span>
+            </li>
+            <li>
+              <span class="journey-step-num">Lab 2</span>
+              <span class="journey-step-name">State &amp; Input</span>
+            </li>
+            <li>
+              <span class="journey-step-num">Lab 3</span>
+              <span class="journey-step-name">Material 3</span>
+            </li>
+            <li>
+              <span class="journey-step-num">Lab 4</span>
+              <span class="journey-step-name">Navigation</span>
+            </li>
+            <li class="milestone">
+              <span class="journey-step-num">Project 1</span>
+              <span class="journey-step-name">5-Screen App</span>
+            </li>
+            <li>
+              <span class="journey-step-num">Lab 5</span>
+              <span class="journey-step-name">Room DB</span>
+            </li>
+            <li class="milestone">
+              <span class="journey-step-num">Project 2</span>
+              <span class="journey-step-name">Full Stack</span>
+            </li>
+          </ol>
+
+          <p class="reflection-lead">
+            Moving from Lab 1 to Project 2 completely changed how I approach Android development—starting from simple static layouts and finishing with a nine-screen app wired to local storage, a live REST API, device hardware, and cloud sync. The biggest challenges were keeping ViewModel <code>StateFlow</code> drafts synchronized between the Biodiversity Explorer, CameraX, GPS, and sighting form, and compressing captured photos with proper EXIF orientation before uploading them to Firebase Firestore. Working through those problems gave me much more confidence reading Kotlin code, handling asynchronous operations with coroutines, and structuring data layers cleanly. Most importantly, anchoring everything around SDG 15 showed how practical mobile software can lower the barrier for recording and sharing real biodiversity sightings.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS & TECH STACK -->
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Tools &amp; Capabilities</span>
+            <h2 class="section-title" id="skills-heading">Skills &amp; Tech Stack</h2>
+            <p class="section-desc">
+              Technologies and Android libraries actively used across Labs 1–5 and both iterations of VerdentEye.
+            </p>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group reveal">
+            <div class="skill-group-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <path d="M3 10h18"></path>
+                </svg>
+              </span>
+              <h3>Language &amp; UI</h3>
+            </div>
+            <ul class="tag-cloud">
+              <li class="tag">Kotlin</li>
+              <li class="tag">Jetpack Compose</li>
+              <li class="tag">Material Design 3</li>
+              <li class="tag">Coil Compose</li>
+              <li class="tag">HTML5 &amp; CSS3</li>
+            </ul>
+          </div>
+
+          <div class="skill-group reveal">
+            <div class="skill-group-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="6" r="3"></circle>
+                  <circle cx="18" cy="18" r="3"></circle>
+                  <path d="M9 6h6a3 3 0 0 1 3 3v6"></path>
+                  <path d="M6 9v6a3 3 0 0 0 3 3h6"></path>
+                </svg>
+              </span>
+              <h3>Architecture &amp; Async</h3>
+            </div>
+            <ul class="tag-cloud">
+              <li class="tag">Navigation Compose</li>
+              <li class="tag">ViewModel</li>
+              <li class="tag">StateFlow</li>
+              <li class="tag">Kotlin Coroutines</li>
+              <li class="tag">Repository Pattern</li>
+            </ul>
+          </div>
+
+          <div class="skill-group reveal">
+            <div class="skill-group-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                  <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+                </svg>
+              </span>
+              <h3>Persistence &amp; Cloud</h3>
+            </div>
+            <ul class="tag-cloud">
+              <li class="tag">Room Database (SQLite)</li>
+              <li class="tag">Firebase Firestore</li>
+              <li class="tag">EXIF &amp; JPEG Blob Compression</li>
+              <li class="tag">Offline-First Data Flow</li>
+            </ul>
+          </div>
+
+          <div class="skill-group reveal">
+            <div class="skill-group-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+              </span>
+              <h3>APIs, Sensors &amp; Tools</h3>
+            </div>
+            <ul class="tag-cloud">
+              <li class="tag">Retrofit &amp; Gson</li>
+              <li class="tag">iNaturalist REST API</li>
+              <li class="tag">CameraX</li>
+              <li class="tag">FusedLocationProviderClient (GPS)</li>
+              <li class="tag">Android Studio</li>
+              <li class="tag">Git &amp; GitHub Pages</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES & ACKNOWLEDGEMENT -->
+    <section class="section" id="resources" aria-labelledby="resources-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">APIs, Libraries &amp; Credits</span>
+            <h2 class="section-title" id="resources-heading">Resources &amp; References</h2>
+          </div>
+        </div>
+
+        <div class="resources-grid">
+          <div class="resource-card reveal">
+            <h3>APIs, Libraries &amp; Documentation</h3>
+            <ul class="resource-list">
+              <li>
+                <strong>iNaturalist REST API v1</strong> — Public biodiversity API used via Retrofit (<code>/v1/observations</code>) to retrieve live research-grade species sightings and locations.
+              </li>
+              <li>
+                <strong>Android Jetpack &amp; Compose</strong> — Jetpack Compose Material 3, Navigation Compose, Lifecycle ViewModel Compose, Room (<code>room-runtime</code>, <code>room-ktx</code>), and CameraX (<code>camera-core</code>, <code>camera2</code>, <code>lifecycle</code>, <code>view</code>).
+              </li>
+              <li>
+                <strong>Retrofit &amp; Gson Converter</strong> — Square HTTP client and JSON serialization library used to fetch and parse iNaturalist observations asynchronously.
+              </li>
+              <li>
+                <strong>Google Play Services Location</strong> — Used for live latitude and longitude retrieval through <code>FusedLocationProviderClient</code> with runtime permission checks.
+              </li>
+              <li>
+                <strong>Firebase Firestore &amp; Coroutines Play Services</strong> — Cloud NoSQL backend storing shared <code>community_sightings</code> records and compressed image Blobs.
+              </li>
+              <li>
+                <strong>Coil Compose</strong> — Lightweight Kotlin image loader used to display local CameraX photo URIs smoothly in Compose UI.
+              </li>
+              <li>
+                <strong>Course Materials &amp; Official Docs</strong> — TM2213 Mobile Programming guidelines and official Android Developers documentation.
+              </li>
+            </ul>
+          </div>
+
+          <aside class="resource-card ai-card reveal" aria-label="AI assistance acknowledgement">
+            <div>
+              <h3>Acknowledgement of AI Assistance</h3>
+              <p>
+                Generative AI tools were used responsibly during this project as a learning and productivity assistant—specifically to review Kotlin/Compose code structure, troubleshoot Room/Retrofit/Firestore integration bugs, prepare presentation drafts, and help generate the responsive HTML and CSS layout for this e-Portfolio.
+              </p>
+              <p style="margin-top: 0.75rem;">
+                All code was reviewed, adapted, tested inside Android Studio, and integrated into VerdentEye to meet TM2213 course requirements and reflect my own understanding.
+              </p>
+            </div>
+            <div class="ai-note-meta">
+              <strong>Course:</strong> TM2213 Mobile Programming<br />
+              <strong>Theme:</strong> UN SDG 15 — Life on Land
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-name">SOXSAI A/L SANG</p>
+        <p class="footer-meta">Matric No: A211067 · COMPUTER SCIENCE - NT · Instructor: MOHAMAD NORIZAL BIN ABDULLAH</p>
+      </div>
+      <div class="footer-right">
+        <span>&copy; 2026 SOXSAI A/L SANG · SDG 15 e-Portfolio</span>
+        <a class="back-top" href="#top" aria-label="Back to top">
+          Top
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const header = document.getElementById("top");
+      const navToggle = document.getElementById("navToggle");
+      const primaryNav = document.getElementById("primaryNav");
+      const navLinks = Array.from(primaryNav.querySelectorAll("a"));
+      const sections = navLinks
+        .map(link => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+      const toast = document.getElementById("toast");
+      let toastTimer = null;
+
+      // Mobile navigation toggle
+      navToggle.addEventListener("click", () => {
+        const isOpen = primaryNav.classList.toggle("open");
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      // Close mobile nav after clicking a link
+      navLinks.forEach(link => {
+        link.addEventListener("click", () => {
+          primaryNav.classList.remove("open");
+          navToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Header shadow on scroll
+      const onScroll = () => {
+        header.classList.toggle("scrolled", window.scrollY > 12);
+      };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      // Active navigation highlighting via IntersectionObserver
+      if ("IntersectionObserver" in window && sections.length) {
+        const sectionObserver = new IntersectionObserver(
+          entries => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                const id = "#" + entry.target.id;
+                navLinks.forEach(link => {
+                  link.classList.toggle("active", link.getAttribute("href") === id);
+                });
+              }
+            });
+          },
+          { rootMargin: "-35% 0px -55% 0px", threshold: 0.01 }
+        );
+        sections.forEach(section => sectionObserver.observe(section));
+      }
+
+      // Subtle scroll reveal animation
+      const reveals = document.querySelectorAll(".reveal");
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced || !("IntersectionObserver" in window)) {
+        reveals.forEach(el => el.classList.add("visible"));
+      } else {
+        const revealObserver = new IntersectionObserver(
+          entries => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+        );
+        reveals.forEach(el => revealObserver.observe(el));
+      }
+
+      // Helpful notice when clicking unconfigured GitHub placeholder buttons
+      document.querySelectorAll(".placeholder-link").forEach(btn => {
+        btn.addEventListener("click", event => {
+          const href = btn.getAttribute("href") || "";
+          if (href.startsWith("#")) {
+            event.preventDefault();
+            const label = btn.getAttribute("data-repo-label") || "this project";
+            toast.textContent = "Update the GitHub URL for " + label + " inside index.html before deploying.";
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove("show"), 3600);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
